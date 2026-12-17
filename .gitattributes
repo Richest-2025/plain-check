@@ -1,0 +1,2 @@
+# Keep files exactly as they are, so that the hashes in benchmark/FROZEN_BEFORE_FIRST_RUN.txt stay valid
+* -text

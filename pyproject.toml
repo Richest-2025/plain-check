@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plain-check"
+version = "0.1.0"
+description = "Test a program that you can't read: known answers, sources and planted errors"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Sardor Shoyimov" }]
+dependencies = []
+
+[project.scripts]
+plain-check = "plain_check.__main__:main"
+
+[tool.setuptools]
+packages = ["plain_check"]

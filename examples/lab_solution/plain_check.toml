@@ -1,0 +1,5 @@
+name  = "Lab solution calculator"
+run   = "python solution.py {mode} {inputs}"
+tests = "python -m unittest test_solution"
+files = ["solution.py"]
+table = "table.csv"

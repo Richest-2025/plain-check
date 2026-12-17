@@ -1,0 +1,19 @@
+kind,id,what,inputs,output,value,unit,tolerance,source,opened_by,opened_on,note
+must,R1,The age uses the Libby mean life (8033 years) and not the true half-life,,,,,,,,,
+must,R2,Modern contamination can be removed before the age is calculated,,,,,,,,,
+must,R3,Impossible measurements are refused,,,,,,,,,
+must,R4,Very old samples are reported as older than the limit and not as a number,,,,,,,,,
+must,R5,D14C is corrected for decay between 1950 and the year of measurement,,,,,,,,,
+fact,libby,Libby mean life,,,8033,years,,https://www.hic.ch.ntu.edu.tw/AMS/A guide to radiocarbon units and calculations.pdf (section 9),AI agent,2026-12-16,
+fact,cambridge,Mean life from the 5730 year half-life,,,8267,years,,https://www.hic.ch.ntu.edu.tw/AMS/A guide to radiocarbon units and calculations.pdf (section 9),AI agent,2026-12-16,
+fact,present,"Year that counts as ""before present"" zero",,,1950,,,https://www.hic.ch.ntu.edu.tw/AMS/A guide to radiocarbon units and calculations.pdf (section 9),AI agent,2026-12-16,
+fact,limit,Oldest age reported as a number,,,50000,years,,,,,Nobody has recorded a source for this limit yet
+answer,R1,Half of the modern level is one Libby half-life,f14c=0.5; error=0.005,Radiocarbon age,5568,years,1,https://www.hic.ch.ntu.edu.tw/AMS/A guide to radiocarbon units and calculations.pdf (equation 47),AI agent,2026-12-16,
+answer,R1,A 1% error in the measurement is 80 years,f14c=0.5; error=0.005,Uncertainty,80,years,1,https://www.hic.ch.ntu.edu.tw/AMS/A guide to radiocarbon units and calculations.pdf (section 9),AI agent,2026-12-16,
+answer,R1,Published example from the rice package,f14c=0.583; error=0.0012,Radiocarbon age,4334.4,years,7,https://stat.ethz.ch/CRAN/web/packages/rice/vignettes/rice.html,AI agent,2026-12-16,"F14C is printed with 3 digits, which is worth 7 years"
+answer,R1,Uncertainty in the same example,f14c=0.583; error=0.0012,Uncertainty,16.6,years,0.5,https://stat.ethz.ch/CRAN/web/packages/rice/vignettes/rice.html,AI agent,2026-12-16,
+answer,R2,The same example with 10% modern carbon removed,f14c=0.583; error=0.0012; modern_carbon=10,Radiocarbon age,5000,years,8,https://stat.ethz.ch/CRAN/web/packages/rice/vignettes/rice.html,AI agent,2026-12-16,
+answer,R3,Zero carbon-14 has no age,f14c=0; error=0.001,,refuses,,,Definition: the logarithm of zero does not exist,AI agent,2026-12-16,
+answer,R4,F14C of 0.001 is far beyond the limit,f14c=0.001; error=0.0005,Radiocarbon age,> 50000,years,,Hand calculation: 8033 x ln(1000) = 55490,AI agent,2026-12-16,
+answer,R5,Modern level measured in 2010,f14c=1; error=0.002; year=2010,D14C,-7.2,permil,0.1,Hand calculation: 1000 x (exp(-60/8267) - 1) = -7.23,AI agent,2026-12-16,
+expert,R6,"Is a single uncertainty enough, or does the laboratory add its own error?",,,,,,,,,

@@ -1,0 +1,17 @@
+{
+ "about": "Twelve mistakes of understanding, four per example, written down before Plain Check was first run on the examples. Each one replaces a piece of the program by a version that a person or an AI agent could honestly believe to be right.",
+ "items": [
+  {"example": "radiocarbon", "file": "c14age.py", "belief": "The age should use the true half-life (mean life 8267)", "old": "LIBBY_MEAN_LIFE = 8033", "new": "LIBBY_MEAN_LIFE = 8267"},
+  {"example": "radiocarbon", "file": "c14age.py", "belief": "ln in the formula means the base-10 logarithm", "old": "math.log(f14c)", "new": "math.log10(f14c)"},
+  {"example": "radiocarbon", "file": "c14age.py", "belief": "Removing contamination is only a subtraction", "old": "clean = (f14c - share) / (1 - share)", "new": "clean = f14c - share"},
+  {"example": "radiocarbon", "file": "c14age.py", "belief": "The decay correction for D14C goes the other way", "old": "(PRESENT - year)", "new": "(year - PRESENT)"},
+  {"example": "lab_solution", "file": "solution.py", "belief": "The molar mass of KCl is that of potassium", "old": "\"KCl\": 74.55", "new": "\"KCl\": 39.10"},
+  {"example": "lab_solution", "file": "solution.py", "belief": "CaCl2 from the shelf is the dihydrate", "old": "\"CaCl2\": 110.98", "new": "\"CaCl2\": 147.01"},
+  {"example": "lab_solution", "file": "solution.py", "belief": "A ratio of 1:10 means one part stock plus ten parts water", "old": "return target * litres / stock", "new": "return target * litres / (stock + target)"},
+  {"example": "lab_solution", "file": "solution.py", "belief": "uL is a thousandth of a litre", "old": "\"uL\": 1e-6", "new": "\"uL\": 1e-3"},
+  {"example": "two_groups", "file": "two_groups.py", "belief": "The variance is divided by n", "old": "/ (len(values) - 1)", "new": "/ len(values)"},
+  {"example": "two_groups", "file": "two_groups.py", "belief": "The degrees of freedom are always n1 + n2 - 2", "old": "return t, df", "new": "return t, len(a) + len(b) - 2"},
+  {"example": "two_groups", "file": "two_groups.py", "belief": "The p value is one-sided", "old": "return incomplete_beta(df / 2, 0.5, df / (df + t * t))", "new": "return incomplete_beta(df / 2, 0.5, df / (df + t * t)) / 2"},
+  {"example": "two_groups", "file": "two_groups.py", "belief": "The pooled variance is the plain average of the two variances", "old": "pooled = ((len(a) - 1) * variance(a) + (len(b) - 1) * variance(b)) / (len(a) + len(b) - 2)", "new": "pooled = (variance(a) + variance(b)) / 2"}
+ ]
+}

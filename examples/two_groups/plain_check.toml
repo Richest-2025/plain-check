@@ -1,0 +1,5 @@
+name  = "Two-group comparison (Welch's t-test)"
+run   = "python two_groups.py {inputs}"
+tests = "python -m unittest test_two_groups"
+files = ["two_groups.py"]
+table = "table.csv"

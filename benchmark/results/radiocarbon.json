@@ -1,0 +1,5894 @@
+{
+ "example": "radiocarbon",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "known_answers": 8,
+ "inputs_per_deep_search": 10000,
+ "runs": [
+  {
+   "seed": 1,
+   "tried": [
+    {
+     "file": "c14age.py",
+     "line": 10,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8033 became 803",
+     "before": "LIBBY_MEAN_LIFE = 8033      # fact: libby",
+     "after": "LIBBY_MEAN_LIFE = 803      # fact: libby",
+     "site": "c14age.py:10:18:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 11,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8267 became 9094",
+     "before": "CAMBRIDGE_MEAN_LIFE = 8267  # fact: cambridge",
+     "after": "CAMBRIDGE_MEAN_LIFE = 9094  # fact: cambridge",
+     "site": "c14age.py:11:22:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 12,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 1950 became 2145",
+     "before": "PRESENT = 1950              # fact: present",
+     "after": "PRESENT = 2145              # fact: present",
+     "site": "c14age.py:12:10:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 13,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 50000 became 55000",
+     "before": "OLDEST_AGE = 50000          # fact: limit",
+     "after": "OLDEST_AGE = 55000          # fact: limit",
+     "site": "c14age.py:13:13:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '<' is turned into '>'",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent > 0 or percent >= 100:",
+     "site": "c14age.py:18:15:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent <= 0 or percent >= 100:",
+     "site": "c14age.py:18:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 0 became 1",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 1 or percent >= 100:",
+     "site": "c14age.py:18:17:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '>=' is turned into '<='",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent <= 100:",
+     "site": "c14age.py:18:30:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('>=' became '>')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent > 100:",
+     "site": "c14age.py:18:30:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 1000000000.0,
+      "words": "the program refuses; with the change it crashes",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "100"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 100 became 90",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent >= 90:",
+     "site": "c14age.py:18:33:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 134,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.03266",
+        "--modern-carbon=90",
+        "--year=2024"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "share = percent / 100",
+     "after": "share = percent * 100",
+     "site": "c14age.py:20:20:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "unit",
+     "where": "remove_modern_carbon",
+     "words": "the conversion factor 100 became 10",
+     "before": "share = percent / 100",
+     "after": "share = percent / 10",
+     "site": "c14age.py:20:22:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) * (1 - share)",
+     "site": "c14age.py:21:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c + share) / (1 - share)",
+     "site": "c14age.py:21:18:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (1 + share)",
+     "site": "c14age.py:21:32:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (2 - share)",
+     "site": "c14age.py:21:30:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error * (1 - share)",
+     "site": "c14age.py:22:24:times",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.19000000000000003,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.2 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 1.0,
+       "words": "'Uncertainty: 27.9 years' becomes 'Uncertainty: 0.0 years'",
+       "inputs": [
+        "--f14c=1.27776",
+        "--error=0.001",
+        "--modern-carbon=99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (1 + share)",
+     "site": "c14age.py:22:29:sign",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.18499999999999997,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.3 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 0.9991349480968859,
+       "words": "'Uncertainty: 115.6 years' becomes 'Uncertainty: 0.1 years'",
+       "inputs": [
+        "--f14c=1.28303",
+        "--error=0.004104",
+        "--modern-carbon=99.78",
+        "--year=1966"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (2 - share)",
+     "site": "c14age.py:22:27:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "comparison",
+     "where": "radiocarbon_age",
+     "words": "the test '<=' is turned into '>='",
+     "before": "if f14c <= 0:",
+     "after": "if f14c >= 0:",
+     "site": "c14age.py:27:12:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit itself is treated the other way ('<=' became '<')",
+     "before": "if f14c <= 0:",
+     "after": "if f14c < 0:",
+     "site": "c14age.py:27:12:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit 0 became 1",
+     "before": "if f14c <= 0:",
+     "after": "if f14c <= 1:",
+     "site": "c14age.py:27:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "times",
+     "where": "radiocarbon_age",
+     "words": "the program divides instead of multiplying",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return -LIBBY_MEAN_LIFE / math.log(f14c)",
+     "site": "c14age.py:29:28:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "sign",
+     "where": "radiocarbon_age",
+     "words": "a minus sign is lost",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return LIBBY_MEAN_LIFE * math.log(f14c)",
+     "site": "c14age.py:29:11:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "comparison",
+     "where": "age_uncertainty",
+     "words": "the test '<' is turned into '>'",
+     "before": "if error < 0:",
+     "after": "if error > 0:",
+     "site": "c14age.py:34:13:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if error < 0:",
+     "after": "if error <= 0:",
+     "site": "c14age.py:34:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 991,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=0.716361",
+        "--error=0",
+        "--modern-carbon=4.959",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit 0 became 1",
+     "before": "if error < 0:",
+     "after": "if error < 1:",
+     "site": "c14age.py:34:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program multiplies instead of dividing",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE * error * f14c",
+     "site": "c14age.py:36:35:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program divides instead of multiplying",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE / error / f14c",
+     "site": "c14age.py:36:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) / 1000",
+     "site": "c14age.py:41:73:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) + 1) * 1000",
+     "site": "c14age.py:41:68:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c / math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:17:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program multiplies instead of dividing",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) * CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:45:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT + year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:37:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "constant",
+     "where": "delta_14c",
+     "words": "the number 1 became 2",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 2) * 1000",
+     "site": "c14age.py:41:70:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "unit",
+     "where": "delta_14c",
+     "words": "the conversion factor 1000 became 1",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1",
+     "site": "c14age.py:41:75:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '>' is turned into '<'",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age < OLDEST_AGE:",
+     "site": "c14age.py:45:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('>' became '>=')",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age >= OLDEST_AGE:",
+     "site": "c14age.py:45:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '<' is turned into '>'",
+     "before": "if age < 0:",
+     "after": "if age > 0:",
+     "site": "c14age.py:47:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if age < 0:",
+     "after": "if age <= 0:",
+     "site": "c14age.py:47:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 438,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit 0 became 1",
+     "before": "if age < 0:",
+     "after": "if age < 1:",
+     "site": "c14age.py:47:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 439,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 54,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--f14c\", type=float, required=True)",
+     "after": "parser.add_argument(\"--f14c\", type=True, required=float)",
+     "site": "c14age.py:54:39:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 55,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--error\", type=float, required=True)",
+     "after": "parser.add_argument(\"--error\", type=True, required=float)",
+     "site": "c14age.py:55:40:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and '0' are passed in the wrong order",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=0, default=float, help=\"contamination in percent\")",
+     "site": "c14age.py:56:48:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "constant",
+     "where": "main",
+     "words": "the number 0 became 1",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=float, default=1, help=\"contamination in percent\")",
+     "site": "c14age.py:56:63:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.f14c' and 'args.error' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.error, args.f14c, args.modern_carbon)",
+     "site": "c14age.py:60:43:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.error' and 'args.modern_carbon' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.f14c, args.modern_carbon, args.error)",
+     "site": "c14age.py:60:54:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 62,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'error' are passed in the wrong order",
+     "before": "uncertainty = age_uncertainty(f14c, error)",
+     "after": "uncertainty = age_uncertainty(error, f14c)",
+     "site": "c14age.py:62:38:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 69,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'args.year' are passed in the wrong order",
+     "before": "print(f\"D14C: {delta_14c(f14c, args.year):.1f} permil\")",
+     "after": "print(f\"D14C: {delta_14c(args.year, f14c):.1f} permil\")",
+     "site": "c14age.py:69:33:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    }
+   ],
+   "answers_right": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "undeclared": [],
+   "untouched": true
+  },
+  {
+   "seed": 2,
+   "tried": [
+    {
+     "file": "c14age.py",
+     "line": 10,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8033 became 80330",
+     "before": "LIBBY_MEAN_LIFE = 8033      # fact: libby",
+     "after": "LIBBY_MEAN_LIFE = 80330      # fact: libby",
+     "site": "c14age.py:10:18:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 11,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8267 became 8184",
+     "before": "CAMBRIDGE_MEAN_LIFE = 8267  # fact: cambridge",
+     "after": "CAMBRIDGE_MEAN_LIFE = 8184  # fact: cambridge",
+     "site": "c14age.py:11:22:constant",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": true,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'D14C: -7.2 permil' becomes 'D14C: -7.3 permil'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 261,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'D14C: -896.3 permil' becomes 'D14C: -896.4 permil'",
+       "inputs": [
+        "--f14c=0.742188",
+        "--error=0.001",
+        "--modern-carbon=71.21",
+        "--year=2018"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 12,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 1950 became 1755",
+     "before": "PRESENT = 1950              # fact: present",
+     "after": "PRESENT = 1755              # fact: present",
+     "site": "c14age.py:12:10:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 13,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 50000 became 55000",
+     "before": "OLDEST_AGE = 50000          # fact: limit",
+     "after": "OLDEST_AGE = 55000          # fact: limit",
+     "site": "c14age.py:13:13:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '<' is turned into '>'",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent > 0 or percent >= 100:",
+     "site": "c14age.py:18:15:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent <= 0 or percent >= 100:",
+     "site": "c14age.py:18:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 0 became 1",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 1 or percent >= 100:",
+     "site": "c14age.py:18:17:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '>=' is turned into '<='",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent <= 100:",
+     "site": "c14age.py:18:30:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('>=' became '>')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent > 100:",
+     "site": "c14age.py:18:30:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 1000000000.0,
+      "words": "the program refuses; with the change it crashes",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "100"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 100 became 99",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent >= 99:",
+     "site": "c14age.py:18:33:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 72,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=1.27776",
+        "--error=0.001",
+        "--modern-carbon=99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "share = percent / 100",
+     "after": "share = percent * 100",
+     "site": "c14age.py:20:20:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "unit",
+     "where": "remove_modern_carbon",
+     "words": "the conversion factor 100 became 1000",
+     "before": "share = percent / 100",
+     "after": "share = percent / 1000",
+     "site": "c14age.py:20:22:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) * (1 - share)",
+     "site": "c14age.py:21:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c + share) / (1 - share)",
+     "site": "c14age.py:21:18:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (1 + share)",
+     "site": "c14age.py:21:32:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (2 - share)",
+     "site": "c14age.py:21:30:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error * (1 - share)",
+     "site": "c14age.py:22:24:times",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.19000000000000003,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.2 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 1.0,
+       "words": "'Uncertainty: 27.9 years' becomes 'Uncertainty: 0.0 years'",
+       "inputs": [
+        "--f14c=1.27776",
+        "--error=0.001",
+        "--modern-carbon=99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (1 + share)",
+     "site": "c14age.py:22:29:sign",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.18499999999999997,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.3 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 0.9991349480968859,
+       "words": "'Uncertainty: 115.6 years' becomes 'Uncertainty: 0.1 years'",
+       "inputs": [
+        "--f14c=1.28303",
+        "--error=0.004104",
+        "--modern-carbon=99.78",
+        "--year=1966"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (2 - share)",
+     "site": "c14age.py:22:27:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "comparison",
+     "where": "radiocarbon_age",
+     "words": "the test '<=' is turned into '>='",
+     "before": "if f14c <= 0:",
+     "after": "if f14c >= 0:",
+     "site": "c14age.py:27:12:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit itself is treated the other way ('<=' became '<')",
+     "before": "if f14c <= 0:",
+     "after": "if f14c < 0:",
+     "site": "c14age.py:27:12:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit 0 became 1",
+     "before": "if f14c <= 0:",
+     "after": "if f14c <= 1:",
+     "site": "c14age.py:27:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "times",
+     "where": "radiocarbon_age",
+     "words": "the program divides instead of multiplying",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return -LIBBY_MEAN_LIFE / math.log(f14c)",
+     "site": "c14age.py:29:28:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "sign",
+     "where": "radiocarbon_age",
+     "words": "a minus sign is lost",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return LIBBY_MEAN_LIFE * math.log(f14c)",
+     "site": "c14age.py:29:11:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "comparison",
+     "where": "age_uncertainty",
+     "words": "the test '<' is turned into '>'",
+     "before": "if error < 0:",
+     "after": "if error > 0:",
+     "site": "c14age.py:34:13:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if error < 0:",
+     "after": "if error <= 0:",
+     "site": "c14age.py:34:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 1000000000.0,
+      "words": "the program gives an answer; with the change it refuses",
+      "inputs": {
+       "f14c": "1",
+       "error": "0",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 991,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=0.716361",
+        "--error=0",
+        "--modern-carbon=4.959",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit 0 became 1",
+     "before": "if error < 0:",
+     "after": "if error < 1:",
+     "site": "c14age.py:34:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program multiplies instead of dividing",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE * error * f14c",
+     "site": "c14age.py:36:35:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program divides instead of multiplying",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE / error / f14c",
+     "site": "c14age.py:36:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) / 1000",
+     "site": "c14age.py:41:73:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) + 1) * 1000",
+     "site": "c14age.py:41:68:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c / math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:17:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program multiplies instead of dividing",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) * CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:45:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT + year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:37:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "constant",
+     "where": "delta_14c",
+     "words": "the number 1 became 2",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 2) * 1000",
+     "site": "c14age.py:41:70:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "unit",
+     "where": "delta_14c",
+     "words": "the conversion factor 1000 became 1000000",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000000",
+     "site": "c14age.py:41:75:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '>' is turned into '<'",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age < OLDEST_AGE:",
+     "site": "c14age.py:45:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('>' became '>=')",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age >= OLDEST_AGE:",
+     "site": "c14age.py:45:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '<' is turned into '>'",
+     "before": "if age < 0:",
+     "after": "if age > 0:",
+     "site": "c14age.py:47:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if age < 0:",
+     "after": "if age <= 0:",
+     "site": "c14age.py:47:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 438,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit 0 became 1",
+     "before": "if age < 0:",
+     "after": "if age < 1:",
+     "site": "c14age.py:47:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 439,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 54,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--f14c\", type=float, required=True)",
+     "after": "parser.add_argument(\"--f14c\", type=True, required=float)",
+     "site": "c14age.py:54:39:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 55,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--error\", type=float, required=True)",
+     "after": "parser.add_argument(\"--error\", type=True, required=float)",
+     "site": "c14age.py:55:40:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and '0' are passed in the wrong order",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=0, default=float, help=\"contamination in percent\")",
+     "site": "c14age.py:56:48:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "constant",
+     "where": "main",
+     "words": "the number 0 became 1",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=float, default=1, help=\"contamination in percent\")",
+     "site": "c14age.py:56:63:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.f14c' and 'args.error' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.error, args.f14c, args.modern_carbon)",
+     "site": "c14age.py:60:43:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.error' and 'args.modern_carbon' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.f14c, args.modern_carbon, args.error)",
+     "site": "c14age.py:60:54:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 62,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'error' are passed in the wrong order",
+     "before": "uncertainty = age_uncertainty(f14c, error)",
+     "after": "uncertainty = age_uncertainty(error, f14c)",
+     "site": "c14age.py:62:38:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 69,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'args.year' are passed in the wrong order",
+     "before": "print(f\"D14C: {delta_14c(f14c, args.year):.1f} permil\")",
+     "after": "print(f\"D14C: {delta_14c(args.year, f14c):.1f} permil\")",
+     "site": "c14age.py:69:33:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    }
+   ],
+   "answers_right": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "undeclared": [],
+   "untouched": true
+  },
+  {
+   "seed": 3,
+   "tried": [
+    {
+     "file": "c14age.py",
+     "line": 10,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8033 became 7953",
+     "before": "LIBBY_MEAN_LIFE = 8033      # fact: libby",
+     "after": "LIBBY_MEAN_LIFE = 7953      # fact: libby",
+     "site": "c14age.py:10:18:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 11,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8267 became 8627",
+     "before": "CAMBRIDGE_MEAN_LIFE = 8267  # fact: cambridge",
+     "after": "CAMBRIDGE_MEAN_LIFE = 8627  # fact: cambridge",
+     "site": "c14age.py:11:22:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 12,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 1950 became 1970",
+     "before": "PRESENT = 1950              # fact: present",
+     "after": "PRESENT = 1970              # fact: present",
+     "site": "c14age.py:12:10:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 13,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 50000 became 500000",
+     "before": "OLDEST_AGE = 50000          # fact: limit",
+     "after": "OLDEST_AGE = 500000          # fact: limit",
+     "site": "c14age.py:13:13:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '<' is turned into '>'",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent > 0 or percent >= 100:",
+     "site": "c14age.py:18:15:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent <= 0 or percent >= 100:",
+     "site": "c14age.py:18:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 0 became 1",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 1 or percent >= 100:",
+     "site": "c14age.py:18:17:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '>=' is turned into '<='",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent <= 100:",
+     "site": "c14age.py:18:30:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('>=' became '>')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent > 100:",
+     "site": "c14age.py:18:30:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 100 became 90",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent >= 90:",
+     "site": "c14age.py:18:33:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 134,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.03266",
+        "--modern-carbon=90",
+        "--year=2024"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "share = percent / 100",
+     "after": "share = percent * 100",
+     "site": "c14age.py:20:20:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "unit",
+     "where": "remove_modern_carbon",
+     "words": "the conversion factor 100 became 10",
+     "before": "share = percent / 100",
+     "after": "share = percent / 10",
+     "site": "c14age.py:20:22:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) * (1 - share)",
+     "site": "c14age.py:21:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c + share) / (1 - share)",
+     "site": "c14age.py:21:18:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (1 + share)",
+     "site": "c14age.py:21:32:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (2 - share)",
+     "site": "c14age.py:21:30:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error * (1 - share)",
+     "site": "c14age.py:22:24:times",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.19000000000000003,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.2 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 1.0,
+       "words": "'Uncertainty: 27.9 years' becomes 'Uncertainty: 0.0 years'",
+       "inputs": [
+        "--f14c=1.27776",
+        "--error=0.001",
+        "--modern-carbon=99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (1 + share)",
+     "site": "c14age.py:22:29:sign",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.18499999999999997,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.3 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 0.9991349480968859,
+       "words": "'Uncertainty: 115.6 years' becomes 'Uncertainty: 0.1 years'",
+       "inputs": [
+        "--f14c=1.28303",
+        "--error=0.004104",
+        "--modern-carbon=99.78",
+        "--year=1966"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (2 - share)",
+     "site": "c14age.py:22:27:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "comparison",
+     "where": "radiocarbon_age",
+     "words": "the test '<=' is turned into '>='",
+     "before": "if f14c <= 0:",
+     "after": "if f14c >= 0:",
+     "site": "c14age.py:27:12:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit itself is treated the other way ('<=' became '<')",
+     "before": "if f14c <= 0:",
+     "after": "if f14c < 0:",
+     "site": "c14age.py:27:12:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit 0 became 1",
+     "before": "if f14c <= 0:",
+     "after": "if f14c <= 1:",
+     "site": "c14age.py:27:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "times",
+     "where": "radiocarbon_age",
+     "words": "the program divides instead of multiplying",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return -LIBBY_MEAN_LIFE / math.log(f14c)",
+     "site": "c14age.py:29:28:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "sign",
+     "where": "radiocarbon_age",
+     "words": "a minus sign is lost",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return LIBBY_MEAN_LIFE * math.log(f14c)",
+     "site": "c14age.py:29:11:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "comparison",
+     "where": "age_uncertainty",
+     "words": "the test '<' is turned into '>'",
+     "before": "if error < 0:",
+     "after": "if error > 0:",
+     "site": "c14age.py:34:13:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if error < 0:",
+     "after": "if error <= 0:",
+     "site": "c14age.py:34:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 1000000000.0,
+      "words": "the program gives an answer; with the change it refuses",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 991,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=0.716361",
+        "--error=0",
+        "--modern-carbon=4.959",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit 0 became 1",
+     "before": "if error < 0:",
+     "after": "if error < 1:",
+     "site": "c14age.py:34:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program multiplies instead of dividing",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE * error * f14c",
+     "site": "c14age.py:36:35:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program divides instead of multiplying",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE / error / f14c",
+     "site": "c14age.py:36:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) / 1000",
+     "site": "c14age.py:41:73:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) + 1) * 1000",
+     "site": "c14age.py:41:68:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c / math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:17:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program multiplies instead of dividing",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) * CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:45:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT + year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:37:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "constant",
+     "where": "delta_14c",
+     "words": "the number 1 became 2",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 2) * 1000",
+     "site": "c14age.py:41:70:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "unit",
+     "where": "delta_14c",
+     "words": "the conversion factor 1000 became 100",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 100",
+     "site": "c14age.py:41:75:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '>' is turned into '<'",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age < OLDEST_AGE:",
+     "site": "c14age.py:45:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('>' became '>=')",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age >= OLDEST_AGE:",
+     "site": "c14age.py:45:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '<' is turned into '>'",
+     "before": "if age < 0:",
+     "after": "if age > 0:",
+     "site": "c14age.py:47:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if age < 0:",
+     "after": "if age <= 0:",
+     "site": "c14age.py:47:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 438,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit 0 became 1",
+     "before": "if age < 0:",
+     "after": "if age < 1:",
+     "site": "c14age.py:47:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 439,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 54,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--f14c\", type=float, required=True)",
+     "after": "parser.add_argument(\"--f14c\", type=True, required=float)",
+     "site": "c14age.py:54:39:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 55,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--error\", type=float, required=True)",
+     "after": "parser.add_argument(\"--error\", type=True, required=float)",
+     "site": "c14age.py:55:40:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and '0' are passed in the wrong order",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=0, default=float, help=\"contamination in percent\")",
+     "site": "c14age.py:56:48:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "constant",
+     "where": "main",
+     "words": "the number 0 became 1",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=float, default=1, help=\"contamination in percent\")",
+     "site": "c14age.py:56:63:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.f14c' and 'args.error' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.error, args.f14c, args.modern_carbon)",
+     "site": "c14age.py:60:43:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.error' and 'args.modern_carbon' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.f14c, args.modern_carbon, args.error)",
+     "site": "c14age.py:60:54:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 62,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'error' are passed in the wrong order",
+     "before": "uncertainty = age_uncertainty(f14c, error)",
+     "after": "uncertainty = age_uncertainty(error, f14c)",
+     "site": "c14age.py:62:38:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 69,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'args.year' are passed in the wrong order",
+     "before": "print(f\"D14C: {delta_14c(f14c, args.year):.1f} permil\")",
+     "after": "print(f\"D14C: {delta_14c(args.year, f14c):.1f} permil\")",
+     "site": "c14age.py:69:33:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    }
+   ],
+   "answers_right": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "undeclared": [],
+   "untouched": true
+  },
+  {
+   "seed": 4,
+   "tried": [
+    {
+     "file": "c14age.py",
+     "line": 10,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8033 became 7230",
+     "before": "LIBBY_MEAN_LIFE = 8033      # fact: libby",
+     "after": "LIBBY_MEAN_LIFE = 7230      # fact: libby",
+     "site": "c14age.py:10:18:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 11,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8267 became 8627",
+     "before": "CAMBRIDGE_MEAN_LIFE = 8267  # fact: cambridge",
+     "after": "CAMBRIDGE_MEAN_LIFE = 8627  # fact: cambridge",
+     "site": "c14age.py:11:22:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 12,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 1950 became 1590",
+     "before": "PRESENT = 1950              # fact: present",
+     "after": "PRESENT = 1590              # fact: present",
+     "site": "c14age.py:12:10:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 13,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 50000 became 5000",
+     "before": "OLDEST_AGE = 50000          # fact: limit",
+     "after": "OLDEST_AGE = 5000          # fact: limit",
+     "site": "c14age.py:13:13:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '<' is turned into '>'",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent > 0 or percent >= 100:",
+     "site": "c14age.py:18:15:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent <= 0 or percent >= 100:",
+     "site": "c14age.py:18:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 0 became 1",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 1 or percent >= 100:",
+     "site": "c14age.py:18:17:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '>=' is turned into '<='",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent <= 100:",
+     "site": "c14age.py:18:30:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('>=' became '>')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent > 100:",
+     "site": "c14age.py:18:30:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 100 became 101",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent >= 101:",
+     "site": "c14age.py:18:33:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "share = percent / 100",
+     "after": "share = percent * 100",
+     "site": "c14age.py:20:20:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "unit",
+     "where": "remove_modern_carbon",
+     "words": "the conversion factor 100 became 1",
+     "before": "share = percent / 100",
+     "after": "share = percent / 1",
+     "site": "c14age.py:20:22:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) * (1 - share)",
+     "site": "c14age.py:21:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c + share) / (1 - share)",
+     "site": "c14age.py:21:18:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (1 + share)",
+     "site": "c14age.py:21:32:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (2 - share)",
+     "site": "c14age.py:21:30:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error * (1 - share)",
+     "site": "c14age.py:22:24:times",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.19000000000000003,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.2 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 1.0,
+       "words": "'Uncertainty: 27.9 years' becomes 'Uncertainty: 0.0 years'",
+       "inputs": [
+        "--f14c=1.27776",
+        "--error=0.001",
+        "--modern-carbon=99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (1 + share)",
+     "site": "c14age.py:22:29:sign",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.18499999999999997,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.3 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 0.9991349480968859,
+       "words": "'Uncertainty: 115.6 years' becomes 'Uncertainty: 0.1 years'",
+       "inputs": [
+        "--f14c=1.28303",
+        "--error=0.004104",
+        "--modern-carbon=99.78",
+        "--year=1966"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (2 - share)",
+     "site": "c14age.py:22:27:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "comparison",
+     "where": "radiocarbon_age",
+     "words": "the test '<=' is turned into '>='",
+     "before": "if f14c <= 0:",
+     "after": "if f14c >= 0:",
+     "site": "c14age.py:27:12:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit itself is treated the other way ('<=' became '<')",
+     "before": "if f14c <= 0:",
+     "after": "if f14c < 0:",
+     "site": "c14age.py:27:12:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit 0 became 1",
+     "before": "if f14c <= 0:",
+     "after": "if f14c <= 1:",
+     "site": "c14age.py:27:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "times",
+     "where": "radiocarbon_age",
+     "words": "the program divides instead of multiplying",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return -LIBBY_MEAN_LIFE / math.log(f14c)",
+     "site": "c14age.py:29:28:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "sign",
+     "where": "radiocarbon_age",
+     "words": "a minus sign is lost",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return LIBBY_MEAN_LIFE * math.log(f14c)",
+     "site": "c14age.py:29:11:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "comparison",
+     "where": "age_uncertainty",
+     "words": "the test '<' is turned into '>'",
+     "before": "if error < 0:",
+     "after": "if error > 0:",
+     "site": "c14age.py:34:13:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if error < 0:",
+     "after": "if error <= 0:",
+     "site": "c14age.py:34:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 1000000000.0,
+      "words": "the program gives an answer; with the change it refuses",
+      "inputs": {
+       "f14c": "1",
+       "error": "0",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 991,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=0.716361",
+        "--error=0",
+        "--modern-carbon=4.959",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit 0 became 1",
+     "before": "if error < 0:",
+     "after": "if error < 1:",
+     "site": "c14age.py:34:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program multiplies instead of dividing",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE * error * f14c",
+     "site": "c14age.py:36:35:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program divides instead of multiplying",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE / error / f14c",
+     "site": "c14age.py:36:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) / 1000",
+     "site": "c14age.py:41:73:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) + 1) * 1000",
+     "site": "c14age.py:41:68:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c / math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:17:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program multiplies instead of dividing",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) * CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:45:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT + year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:37:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "constant",
+     "where": "delta_14c",
+     "words": "the number 1 became 2",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 2) * 1000",
+     "site": "c14age.py:41:70:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "unit",
+     "where": "delta_14c",
+     "words": "the conversion factor 1000 became 100",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 100",
+     "site": "c14age.py:41:75:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '>' is turned into '<'",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age < OLDEST_AGE:",
+     "site": "c14age.py:45:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('>' became '>=')",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age >= OLDEST_AGE:",
+     "site": "c14age.py:45:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '<' is turned into '>'",
+     "before": "if age < 0:",
+     "after": "if age > 0:",
+     "site": "c14age.py:47:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if age < 0:",
+     "after": "if age <= 0:",
+     "site": "c14age.py:47:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 438,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit 0 became 1",
+     "before": "if age < 0:",
+     "after": "if age < 1:",
+     "site": "c14age.py:47:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 439,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 54,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--f14c\", type=float, required=True)",
+     "after": "parser.add_argument(\"--f14c\", type=True, required=float)",
+     "site": "c14age.py:54:39:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 55,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--error\", type=float, required=True)",
+     "after": "parser.add_argument(\"--error\", type=True, required=float)",
+     "site": "c14age.py:55:40:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and '0' are passed in the wrong order",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=0, default=float, help=\"contamination in percent\")",
+     "site": "c14age.py:56:48:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "constant",
+     "where": "main",
+     "words": "the number 0 became 1",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=float, default=1, help=\"contamination in percent\")",
+     "site": "c14age.py:56:63:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.f14c' and 'args.error' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.error, args.f14c, args.modern_carbon)",
+     "site": "c14age.py:60:43:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.error' and 'args.modern_carbon' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.f14c, args.modern_carbon, args.error)",
+     "site": "c14age.py:60:54:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 62,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'error' are passed in the wrong order",
+     "before": "uncertainty = age_uncertainty(f14c, error)",
+     "after": "uncertainty = age_uncertainty(error, f14c)",
+     "site": "c14age.py:62:38:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 69,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'args.year' are passed in the wrong order",
+     "before": "print(f\"D14C: {delta_14c(f14c, args.year):.1f} permil\")",
+     "after": "print(f\"D14C: {delta_14c(args.year, f14c):.1f} permil\")",
+     "site": "c14age.py:69:33:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    }
+   ],
+   "answers_right": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "undeclared": [],
+   "untouched": true
+  },
+  {
+   "seed": 5,
+   "tried": [
+    {
+     "file": "c14age.py",
+     "line": 10,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8033 became 8303",
+     "before": "LIBBY_MEAN_LIFE = 8033      # fact: libby",
+     "after": "LIBBY_MEAN_LIFE = 8303      # fact: libby",
+     "site": "c14age.py:10:18:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 11,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 8267 became 2867",
+     "before": "CAMBRIDGE_MEAN_LIFE = 8267  # fact: cambridge",
+     "after": "CAMBRIDGE_MEAN_LIFE = 2867  # fact: cambridge",
+     "site": "c14age.py:11:22:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 12,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 1950 became 1970",
+     "before": "PRESENT = 1950              # fact: present",
+     "after": "PRESENT = 1970              # fact: present",
+     "site": "c14age.py:12:10:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 13,
+     "kind": "constant",
+     "where": "the top of the file",
+     "words": "the number 50000 became 500000",
+     "before": "OLDEST_AGE = 50000          # fact: limit",
+     "after": "OLDEST_AGE = 500000          # fact: limit",
+     "site": "c14age.py:13:13:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      6
+     ],
+     "by_facts": true,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '<' is turned into '>'",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent > 0 or percent >= 100:",
+     "site": "c14age.py:18:15:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent <= 0 or percent >= 100:",
+     "site": "c14age.py:18:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 0 became 1",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 1 or percent >= 100:",
+     "site": "c14age.py:18:17:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "comparison",
+     "where": "remove_modern_carbon",
+     "words": "the test '>=' is turned into '<='",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent <= 100:",
+     "site": "c14age.py:18:30:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit itself is treated the other way ('>=' became '>')",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent > 100:",
+     "site": "c14age.py:18:30:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 18,
+     "kind": "limit",
+     "where": "remove_modern_carbon",
+     "words": "the limit 100 became 101",
+     "before": "if percent < 0 or percent >= 100:",
+     "after": "if percent < 0 or percent >= 101:",
+     "site": "c14age.py:18:33:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 300,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program refuses; with the change it crashes",
+       "inputs": [
+        "--f14c=0.267633",
+        "--error=0.001",
+        "--modern-carbon=100",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "share = percent / 100",
+     "after": "share = percent * 100",
+     "site": "c14age.py:20:20:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 20,
+     "kind": "unit",
+     "where": "remove_modern_carbon",
+     "words": "the conversion factor 100 became 1",
+     "before": "share = percent / 100",
+     "after": "share = percent / 1",
+     "site": "c14age.py:20:22:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) * (1 - share)",
+     "site": "c14age.py:21:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c + share) / (1 - share)",
+     "site": "c14age.py:21:18:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (1 + share)",
+     "site": "c14age.py:21:32:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 21,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "clean = (f14c - share) / (1 - share)",
+     "after": "clean = (f14c - share) / (2 - share)",
+     "site": "c14age.py:21:30:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "times",
+     "where": "remove_modern_carbon",
+     "words": "the program multiplies instead of dividing",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error * (1 - share)",
+     "site": "c14age.py:22:24:times",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.19000000000000003,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.2 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 1.0,
+       "words": "'Uncertainty: 27.9 years' becomes 'Uncertainty: 0.0 years'",
+       "inputs": [
+        "--f14c=1.27776",
+        "--error=0.001",
+        "--modern-carbon=99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "sign",
+     "where": "remove_modern_carbon",
+     "words": "the program adds instead of subtracting",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (1 + share)",
+     "site": "c14age.py:22:29:sign",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": {
+      "size": 0.18499999999999997,
+      "words": "'Uncertainty: 20.0 years' becomes 'Uncertainty: 16.3 years'",
+      "inputs": {
+       "f14c": "0.583",
+       "error": "0.0012",
+       "modern_carbon": "10"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 1207,
+      "clearest": {
+       "size": 0.9991349480968859,
+       "words": "'Uncertainty: 115.6 years' becomes 'Uncertainty: 0.1 years'",
+       "inputs": [
+        "--f14c=1.28303",
+        "--error=0.004104",
+        "--modern-carbon=99.78",
+        "--year=1966"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 22,
+     "kind": "constant",
+     "where": "remove_modern_carbon",
+     "words": "the number 1 became 2",
+     "before": "return clean, error / (1 - share)",
+     "after": "return clean, error / (2 - share)",
+     "site": "c14age.py:22:27:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "comparison",
+     "where": "radiocarbon_age",
+     "words": "the test '<=' is turned into '>='",
+     "before": "if f14c <= 0:",
+     "after": "if f14c >= 0:",
+     "site": "c14age.py:27:12:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit itself is treated the other way ('<=' became '<')",
+     "before": "if f14c <= 0:",
+     "after": "if f14c < 0:",
+     "site": "c14age.py:27:12:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 27,
+     "kind": "limit",
+     "where": "radiocarbon_age",
+     "words": "the limit 0 became 1",
+     "before": "if f14c <= 0:",
+     "after": "if f14c <= 1:",
+     "site": "c14age.py:27:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "times",
+     "where": "radiocarbon_age",
+     "words": "the program divides instead of multiplying",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return -LIBBY_MEAN_LIFE / math.log(f14c)",
+     "site": "c14age.py:29:28:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 29,
+     "kind": "sign",
+     "where": "radiocarbon_age",
+     "words": "a minus sign is lost",
+     "before": "return -LIBBY_MEAN_LIFE * math.log(f14c)",
+     "after": "return LIBBY_MEAN_LIFE * math.log(f14c)",
+     "site": "c14age.py:29:11:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "comparison",
+     "where": "age_uncertainty",
+     "words": "the test '<' is turned into '>'",
+     "before": "if error < 0:",
+     "after": "if error > 0:",
+     "site": "c14age.py:34:13:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if error < 0:",
+     "after": "if error <= 0:",
+     "site": "c14age.py:34:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 1000000000.0,
+      "words": "the program gives an answer; with the change it refuses",
+      "inputs": {
+       "f14c": "0.5",
+       "error": "0"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 991,
+      "clearest": {
+       "size": 1000000000.0,
+       "words": "the program gives an answer; with the change it refuses",
+       "inputs": [
+        "--f14c=0.716361",
+        "--error=0",
+        "--modern-carbon=4.959",
+        "--year=1950"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 34,
+     "kind": "limit",
+     "where": "age_uncertainty",
+     "words": "the limit 0 became 1",
+     "before": "if error < 0:",
+     "after": "if error < 1:",
+     "site": "c14age.py:34:15:limit",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program multiplies instead of dividing",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE * error * f14c",
+     "site": "c14age.py:36:35:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 36,
+     "kind": "times",
+     "where": "age_uncertainty",
+     "words": "the program divides instead of multiplying",
+     "before": "return LIBBY_MEAN_LIFE * error / f14c",
+     "after": "return LIBBY_MEAN_LIFE / error / f14c",
+     "site": "c14age.py:36:27:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) / 1000",
+     "site": "c14age.py:41:73:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) + 1) * 1000",
+     "site": "c14age.py:41:68:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program divides instead of multiplying",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c / math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:17:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "times",
+     "where": "delta_14c",
+     "words": "the program multiplies instead of dividing",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) * CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:45:times",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "sign",
+     "where": "delta_14c",
+     "words": "the program adds instead of subtracting",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT + year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "site": "c14age.py:41:37:sign",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "constant",
+     "where": "delta_14c",
+     "words": "the number 1 became 2",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 2) * 1000",
+     "site": "c14age.py:41:70:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 41,
+     "kind": "unit",
+     "where": "delta_14c",
+     "words": "the conversion factor 1000 became 100",
+     "before": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 1000",
+     "after": "return (f14c * math.exp((PRESENT - year) / CAMBRIDGE_MEAN_LIFE) - 1) * 100",
+     "site": "c14age.py:41:75:unit",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '>' is turned into '<'",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age < OLDEST_AGE:",
+     "site": "c14age.py:45:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 45,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('>' became '>=')",
+     "before": "if age > OLDEST_AGE:",
+     "after": "if age >= OLDEST_AGE:",
+     "site": "c14age.py:45:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": {
+      "tried": 10000,
+      "different": 0,
+      "clearest": null
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "comparison",
+     "where": "describe_age",
+     "words": "the test '<' is turned into '>'",
+     "before": "if age < 0:",
+     "after": "if age > 0:",
+     "site": "c14age.py:47:11:comparison",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      2,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": true,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit itself is treated the other way ('<' became '<=')",
+     "before": "if age < 0:",
+     "after": "if age <= 0:",
+     "site": "c14age.py:47:11:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 438,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 47,
+     "kind": "limit",
+     "where": "describe_age",
+     "words": "the limit 0 became 1",
+     "before": "if age < 0:",
+     "after": "if age < 1:",
+     "site": "c14age.py:47:13:limit",
+     "by_table": false,
+     "answers_that_noticed": [],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": {
+      "size": 100000000.0,
+      "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+      "inputs": {
+       "f14c": "1",
+       "error": "0.002",
+       "year": "2010"
+      }
+     },
+     "deep": {
+      "tried": 10000,
+      "different": 439,
+      "clearest": {
+       "size": 100000000.0,
+       "words": "'Radiocarbon age: -0 years' becomes 'Radiocarbon age: modern (after 1950)'",
+       "inputs": [
+        "--f14c=1",
+        "--error=0.001",
+        "--modern-carbon=10.99"
+       ]
+      }
+     }
+    },
+    {
+     "file": "c14age.py",
+     "line": 54,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--f14c\", type=float, required=True)",
+     "after": "parser.add_argument(\"--f14c\", type=True, required=float)",
+     "site": "c14age.py:54:39:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 55,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and 'True' are passed in the wrong order",
+     "before": "parser.add_argument(\"--error\", type=float, required=True)",
+     "after": "parser.add_argument(\"--error\", type=True, required=float)",
+     "site": "c14age.py:55:40:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "swap",
+     "where": "main",
+     "words": "'float' and '0' are passed in the wrong order",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=0, default=float, help=\"contamination in percent\")",
+     "site": "c14age.py:56:48:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 56,
+     "kind": "constant",
+     "where": "main",
+     "words": "the number 0 became 1",
+     "before": "parser.add_argument(\"--modern-carbon\", type=float, default=0, help=\"contamination in percent\")",
+     "after": "parser.add_argument(\"--modern-carbon\", type=float, default=1, help=\"contamination in percent\")",
+     "site": "c14age.py:56:63:constant",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.f14c' and 'args.error' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.error, args.f14c, args.modern_carbon)",
+     "site": "c14age.py:60:43:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 60,
+     "kind": "swap",
+     "where": "main",
+     "words": "'args.error' and 'args.modern_carbon' are passed in the wrong order",
+     "before": "f14c, error = remove_modern_carbon(args.f14c, args.error, args.modern_carbon)",
+     "after": "f14c, error = remove_modern_carbon(args.f14c, args.modern_carbon, args.error)",
+     "site": "c14age.py:60:54:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3,
+      4
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 62,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'error' are passed in the wrong order",
+     "before": "uncertainty = age_uncertainty(f14c, error)",
+     "after": "uncertainty = age_uncertainty(error, f14c)",
+     "site": "c14age.py:62:38:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      1,
+      3
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    },
+    {
+     "file": "c14age.py",
+     "line": 69,
+     "kind": "swap",
+     "where": "main",
+     "words": "'f14c' and 'args.year' are passed in the wrong order",
+     "before": "print(f\"D14C: {delta_14c(f14c, args.year):.1f} permil\")",
+     "after": "print(f\"D14C: {delta_14c(args.year, f14c):.1f} permil\")",
+     "site": "c14age.py:69:33:swap",
+     "by_table": true,
+     "answers_that_noticed": [
+      7
+     ],
+     "by_facts": false,
+     "by_tests": false,
+     "effect": null,
+     "deep": null
+    }
+   ],
+   "answers_right": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "undeclared": [],
+   "untouched": true
+  }
+ ],
+ "harmless": [
+  {
+   "line": 20,
+   "words": "a / b as a * (1 / b)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 21,
+   "words": "a / b as a * (1 / b)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 35,
+    "clearest": {
+     "size": 100000000.0,
+     "words": "'D14C: 0.0 permil' becomes 'D14C: -0.0 permil'",
+     "inputs": [
+      "--f14c=1",
+      "--error=0.03935",
+      "--modern-carbon=7.41",
+      "--year=1950"
+     ]
+    }
+   }
+  },
+  {
+   "line": 27,
+   "words": "a < b as b > a",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 29,
+   "words": "order of two numbers",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 34,
+   "words": "a < b as b > a",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 36,
+   "words": "a / b as a * (1 / b)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 1,
+    "clearest": {
+     "size": 4.2414487094680064e-07,
+     "words": "'Uncertainty: 235768.5 years' becomes 'Uncertainty: 235768.6 years'",
+     "inputs": [
+      "--f14c=0.001",
+      "--error=0.02935"
+     ]
+    }
+   }
+  },
+  {
+   "line": 41,
+   "words": "order of two numbers",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 45,
+   "words": "a < b as b > a",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 47,
+   "words": "a < b as b > a",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 18,
+   "words": "a < b as b > a",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 18,
+   "words": "a < b as b > a",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 21,
+   "words": "a - b as -(b - a)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 21,
+   "words": "a - b as -(b - a)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 22,
+   "words": "a / b as a * (1 / b)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 36,
+   "words": "order of two numbers",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 41,
+   "words": "a - b as -(b - a)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 111,
+    "clearest": {
+     "size": 100000000.0,
+     "words": "'D14C: 0.0 permil' becomes 'D14C: -0.0 permil'",
+     "inputs": [
+      "--f14c=1",
+      "--error=0.001",
+      "--modern-carbon=7.459",
+      "--year=1950"
+     ]
+    }
+   }
+  },
+  {
+   "line": 22,
+   "words": "a - b as -(b - a)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 41,
+   "words": "order of two numbers",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 41,
+   "words": "a / b as a * (1 / b)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  },
+  {
+   "line": 41,
+   "words": "a - b as -(b - a)",
+   "answers_wrong": 0,
+   "tests_fail": false,
+   "deep": {
+    "tried": 10000,
+    "different": 0,
+    "clearest": null
+   }
+  }
+ ],
+ "misunderstandings": [
+  {
+   "belief": "The age should use the true half-life (mean life 8267)",
+   "answers_wrong": 4,
+   "tests_fail": true,
+   "facts_that_differ": [
+    "libby"
+   ]
+  },
+  {
+   "belief": "ln in the formula means the base-10 logarithm",
+   "answers_wrong": 4,
+   "tests_fail": true,
+   "facts_that_differ": []
+  },
+  {
+   "belief": "Removing contamination is only a subtraction",
+   "answers_wrong": 1,
+   "tests_fail": true,
+   "facts_that_differ": []
+  },
+  {
+   "belief": "The decay correction for D14C goes the other way",
+   "answers_wrong": 1,
+   "tests_fail": true,
+   "facts_that_differ": []
+  }
+ ],
+ "fewer_answers": [
+  0.349,
+  0.4771,
+  0.5568,
+  0.6203,
+  0.6752,
+  0.7245,
+  0.7699,
+  0.8122
+ ]
+}

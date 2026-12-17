@@ -1,0 +1,5 @@
+name  = "Radiocarbon age calculator"
+run   = "python c14age.py {inputs}"
+tests = "python -m unittest test_c14age"
+files = ["c14age.py"]
+table = "table.csv"
